@@ -640,6 +640,11 @@ fuzz = [
     { name = "pyinstaller" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "anyio" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "atheris", marker = "python_full_version == '3.11.*' and sys_platform == 'linux' and extra == 'fuzz'", specifier = "==3.0.0" },
@@ -663,6 +668,9 @@ requires-dist = [
     { name = "uvicorn", specifier = ">=0.30,<1.0" },
 ]
 provides-extras = ["dev", "docs", "fuzz"]
+
+[package.metadata.requires-dev]
+dev = [{ name = "anyio", specifier = ">=4.13.0" }]
 
 [[package]]
 name = "packaging"
