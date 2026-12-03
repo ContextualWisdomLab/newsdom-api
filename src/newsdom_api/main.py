@@ -28,6 +28,7 @@ from .body_limit import RequestBodyLimitMiddleware
 from .config import (
     AuthenticationMode,
     MAX_BEARER_HEADER_BYTES,
+    RuntimeProfile,
     RuntimeSettings,
     load_runtime_settings,
 )
@@ -325,6 +326,11 @@ def create_app(
             "displayRequestDuration": True,
             "syntaxHighlight.theme": "monokai",
             "tryItOutEnabled": True,
+            **(
+                {"persistAuthorization": True}
+                if application_settings.runtime_profile is RuntimeProfile.DEVELOPMENT
+                else {}
+            ),
         },
     )
     application.state.runtime_settings = application_settings
